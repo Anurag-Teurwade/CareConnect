@@ -1,4 +1,5 @@
 package com.careconnect.auth.service;
+
 import com.careconnect.auth.dto.AuthResponse;
 import com.careconnect.auth.dto.LoginRequest;
 import com.careconnect.auth.dto.RegisterRequest;
@@ -13,7 +14,7 @@ import org.springframework.stereotype.Service;
 import java.time.LocalDateTime;
 
 @Service
-public class AuthServiceImpl implements  AuthService {
+public class AuthServiceImpl implements AuthService {
 
     private final UserRepository userRepository;
     private final RoleRepository roleRepository;
@@ -36,13 +37,13 @@ public class AuthServiceImpl implements  AuthService {
         if (userRepository.existsByEmail(request.getEmail())) {
             throw new RuntimeException("Email already registered");
         }
+
         if (userRepository.existsByMobile(request.getMobile())) {
             throw new RuntimeException("Mobile already registered");
         }
 
         Role role = roleRepository.findByName(request.getRole())
-                .orElseThrow(() -> new RuntimeException("Invalid role"));
-
+                .orElseThrow(() -> new RuntimeException("Invalid role: " + request.getRole()));
 
         User user = new User();
         user.setEmail(request.getEmail());
@@ -60,26 +61,21 @@ public class AuthServiceImpl implements  AuthService {
         return new AuthResponse(
                 accessToken,
                 refreshToken,
-                user.getRole().getName()
+                user.getRole().getName(),
+                user.isApproved()
         );
     }
 
     @Override
-    public  AuthResponse login(LoginRequest request){
+    public AuthResponse login(LoginRequest request) {
 
         User user = userRepository.findByEmail(request.getEmail())
                 .orElseThrow(() -> new RuntimeException("Invalid email or password"));
-
 
         if (!passwordEncoder.matches(request.getPassword(), user.getPassword())) {
             throw new RuntimeException("Invalid email or password");
         }
 
-        String roleName = user.getRole().getName();
-
-        if (!user.getApproved() && !roleName.equals("INDIVIDUAL_DONOR")) {
-            throw new RuntimeException("Account not approved by admin");
-        }
 
         String accessToken = jwtService.generateAccessToken(user);
         String refreshToken = jwtService.generateRefreshToken(user);
@@ -87,8 +83,8 @@ public class AuthServiceImpl implements  AuthService {
         return new AuthResponse(
                 accessToken,
                 refreshToken,
-                user.getRole().getName()
+                user.getRole().getName(),
+                user.isApproved()
         );
-
     }
 }

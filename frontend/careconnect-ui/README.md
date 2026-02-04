@@ -19,6 +19,7 @@ Bootstrap — UI components
 
 Axios — API communication
 
+
 📂 Project Structure
 src/
 ├── app/         # Store & global config
@@ -41,3 +42,6 @@ http://localhost:5173
 🔐 Architecture Note
 
 Each frontend feature maps to a backend microservice (e.g. auth, blood, users) for scalability and team-based development.
+
+
+

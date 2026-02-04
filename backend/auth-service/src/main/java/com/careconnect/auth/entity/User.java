@@ -31,15 +31,25 @@ public class User {
     @Column(nullable = false)
     private String password;
 
-    private Boolean approved;
+    @Column(name = "approved")
+    private boolean approved = false;
+
 
     @Column(name = "created_at")
     private LocalDateTime createdAt;
+
+    @Column(name = "updated_at")
+    private LocalDateTime updatedAt;
 
     // This runs before saving a new user: sets current time and marks user as not approved
     @PrePersist
     void onCreate() {
         this.createdAt = LocalDateTime.now();
         this.approved = false;
+    }
+
+    @PreUpdate
+    void onUpdate() {
+        this.updatedAt = LocalDateTime.now();
     }
 }
