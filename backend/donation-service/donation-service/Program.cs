@@ -11,10 +11,14 @@ using System.Text;
 
 var builder = WebApplication.CreateBuilder(args);
 
+// ================= SERVICES =================
+
 builder.Services.AddControllers();
 
 builder.Services.AddScoped<IDonationRepository, DonationRepository>();
 builder.Services.AddScoped<IDonationService, DonationService>();
+
+// ================= DATABASE =================
 
 builder.Services.AddDbContext<CareConnectDbContext>(options =>
     options.UseMySql(
@@ -25,6 +29,8 @@ builder.Services.AddDbContext<CareConnectDbContext>(options =>
     )
 );
 
+// ================= JWT SECRET =================
+
 var jwtSecret = Environment.GetEnvironmentVariable("JWT_SECRET");
 
 Console.WriteLine("DONATION JWT_SECRET = " + jwtSecret);
@@ -32,8 +38,10 @@ Console.WriteLine("DONATION JWT_SECRET length = " + jwtSecret?.Length);
 
 if (string.IsNullOrEmpty(jwtSecret))
 {
-    throw new Exception("JWT_SECRET is not set at machine level");
+    throw new Exception("JWT_SECRET is not set in environment variables");
 }
+
+// ================= AUTHENTICATION =================
 
 builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
     .AddJwtBearer(options =>
@@ -51,14 +59,17 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
             RoleClaimType = "role",
 
             IssuerSigningKey = new SymmetricSecurityKey(
-                Encoding.UTF8.GetBytes(builder.Configuration["Jwt:Secret"])
+                Encoding.UTF8.GetBytes(jwtSecret)
             )
         };
     });
 
 builder.Services.AddAuthorization();
 
+// ================= SWAGGER =================
+
 builder.Services.AddEndpointsApiExplorer();
+
 builder.Services.AddSwaggerGen(c =>
 {
     c.SwaggerDoc("v1", new OpenApiInfo
@@ -93,18 +104,20 @@ builder.Services.AddSwaggerGen(c =>
     });
 });
 
+// ================= BUILD APP =================
+
 var app = builder.Build();
 
-if (app.Environment.IsDevelopment())
-{
-    app.UseSwagger();
-    app.UseSwaggerUI();
-}
+// Always enable Swagger (optional: remove in production)
+app.UseSwagger();
+app.UseSwaggerUI();
 
-app.UseHttpsRedirection();
+// ⚠ IMPORTANT: DO NOT USE HTTPS IN DOCKER
+// app.UseHttpsRedirection();  // Removed for container usage
 
 app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllers();
+
 app.Run();
