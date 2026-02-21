@@ -37,7 +37,6 @@ public class JwtService {
                 .audience().add(audience).and()
                 .subject(user.getEmail())
                 .claim("uid", user.getUserId())
-                .claim("email", user.getEmail())
                 .claim("role", user.getRole().getName())
                 .issuedAt(new Date())
                 .expiration(new Date(System.currentTimeMillis() + ACCESS_TOKEN_EXPIRATION))
@@ -77,7 +76,6 @@ public class JwtService {
 
     @PostConstruct
     public void logSecret() {
-        System.out.println("AUTH JWT_SECRET = " + SECRET);
         System.out.println("AUTH JWT_SECRET length = " + SECRET.length());
     }
 }

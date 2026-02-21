@@ -1,7 +1,20 @@
 {
   "Version": 1,
   "WorkspaceRootPath": "C:\\Users\\anura\\CareConnect\\backend\\donation-service\\",
-  "Documents": [],
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{106E71C9-3CFA-436D-9382-468F06C0A1B0}|donation-service\\donation-service.csproj|c:\\users\\anura\\careconnect\\backend\\donation-service\\donation-service\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{106E71C9-3CFA-436D-9382-468F06C0A1B0}|donation-service\\donation-service.csproj|solutionrelative:donation-service\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{106E71C9-3CFA-436D-9382-468F06C0A1B0}|donation-service\\donation-service.csproj|c:\\users\\anura\\careconnect\\backend\\donation-service\\donation-service\\properties\\launchsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{106E71C9-3CFA-436D-9382-468F06C0A1B0}|donation-service\\donation-service.csproj|solutionrelative:donation-service\\properties\\launchsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{106E71C9-3CFA-436D-9382-468F06C0A1B0}|donation-service\\donation-service.csproj|c:\\users\\anura\\careconnect\\backend\\donation-service\\donation-service\\donation-service.http||{5703B403-55E7-4C63-8C88-A8F52C7A45C5}",
+      "RelativeMoniker": "D:0:0:{106E71C9-3CFA-436D-9382-468F06C0A1B0}|donation-service\\donation-service.csproj|solutionrelative:donation-service\\donation-service.http||{5703B403-55E7-4C63-8C88-A8F52C7A45C5}"
+    }
+  ],
   "DocumentGroupContainers": [
     {
       "Orientation": 0,
@@ -9,11 +22,50 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": -1,
+          "SelectedChildIndex": 2,
           "Children": [
             {
               "$type": "Bookmark",
               "Name": "ST:0:0:{aa2115a1-9712-457b-9047-dbb71ca2cdd2}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "launchSettings.json",
+              "DocumentMoniker": "C:\\Users\\anura\\CareConnect\\backend\\donation-service\\donation-service\\Properties\\launchSettings.json",
+              "RelativeDocumentMoniker": "donation-service\\Properties\\launchSettings.json",
+              "ToolTip": "C:\\Users\\anura\\CareConnect\\backend\\donation-service\\donation-service\\Properties\\launchSettings.json",
+              "RelativeToolTip": "donation-service\\Properties\\launchSettings.json",
+              "ViewState": "AgIAACUAAAAAAAAAAAAwwDkAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-02-20T10:14:47.366Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\anura\\CareConnect\\backend\\donation-service\\donation-service\\Program.cs",
+              "RelativeDocumentMoniker": "donation-service\\Program.cs",
+              "ToolTip": "C:\\Users\\anura\\CareConnect\\backend\\donation-service\\donation-service\\Program.cs",
+              "RelativeToolTip": "donation-service\\Program.cs",
+              "ViewState": "AgIAAFwAAAAAAAAAAAAUwG4AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-20T10:14:35.943Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "donation-service.http",
+              "DocumentMoniker": "C:\\Users\\anura\\CareConnect\\backend\\donation-service\\donation-service\\donation-service.http",
+              "RelativeDocumentMoniker": "donation-service\\donation-service.http",
+              "ToolTip": "C:\\Users\\anura\\CareConnect\\backend\\donation-service\\donation-service\\donation-service.http",
+              "RelativeToolTip": "donation-service\\donation-service.http",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003502|",
+              "WhenOpened": "2026-02-20T06:13:24.757Z",
+              "EditorCaption": ""
             }
           ]
         }

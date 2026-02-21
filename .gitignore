@@ -62,3 +62,24 @@ target/
 bin/
 obj/
 TestResults/
+
+
+
+
+
+# ======================
+# DOCKER
+# ======================
+mysql-data/
+*.tar
+*.gz
+
+# ======================
+# DATABASE DUMPS
+# ======================
+*.sql
+
+# ======================
+# MAVEN WRAPPER (optional)
+# ======================
+.mvn/wrapper/maven-wrapper.jar
